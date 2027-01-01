@@ -12,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -25,10 +26,11 @@ jobs:
       - uses: android-actions/setup-android@v4
 
       - name: Build APK
+        working-directory: POOJA-AI
         run: gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: POOJA-AI-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: POOJA-AI/app/build/outputs/apk/debug/app-debug.apk
           
